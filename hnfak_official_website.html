@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HNFAK is an independent creative brand exploring digital media, game development, software and technology.">
+  <meta name="theme-color" content="#090909">
+  <title>HNFAK — Independent Creative & Technology Brand</title>
+  <style>
+    :root{--bg:#090909;--panel:#111;--gold:#d6ad62;--gold2:#f0d59b;--text:#f5f1e8;--muted:#a7a29a;--line:rgba(214,173,98,.22)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:rgba(9,9,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:900;letter-spacing:.18em;font-size:22px}.brand span{color:var(--gold)}
+    .links{display:flex;gap:28px;color:#c8c2b7;font-size:13px}
+    .links a:hover,.social a:hover{color:var(--gold2)}
+    .hero{min-height:690px;display:grid;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;right:-80px;top:25px;background:radial-gradient(circle,rgba(214,173,98,.16),rgba(214,173,98,0) 68%);pointer-events:none}
+    .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(58px,11vw,124px);line-height:.92;letter-spacing:-.075em;margin:22px 0 24px;font-weight:950}
+    h1 span{color:var(--gold)}
+    .lead{font-size:clamp(17px,2vw,21px);color:#c3bdb2;max-width:650px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .btn{padding:13px 20px;border:1px solid var(--line);border-radius:3px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+    .btn.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}
+    .btn:hover{transform:translateY(-2px);border-color:var(--gold2)}
+    .hero-note{margin-top:70px;color:#777168;font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+    section{padding:100px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+    .section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:42px}
+    h2{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.05em;margin:10px 0 0}
+    .section-copy{max-width:410px;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .tile{background:linear-gradient(145deg,#171512,#0e0e0e);border:1px solid var(--line);padding:30px;min-height:210px;position:relative}
+    .tile .num{color:var(--gold);font-size:11px;letter-spacing:.18em}
+    .tile h3{font-size:24px;margin:28px 0 8px}
+    .tile p{color:var(--muted);font-size:14px;max-width:440px;margin:0}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+    .about p{color:var(--muted);font-size:16px;margin-top:0}
+    .statement{font-size:clamp(24px,3vw,38px);line-height:1.2;letter-spacing:-.035em;color:var(--text)}
+    .social{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    .social a{border-bottom:1px solid var(--line);padding:10px 0;color:var(--gold2);font-size:13px}
+    .contact{background:radial-gradient(ellipse at 80% 20%,rgba(214,173,98,.12),transparent 45%),#0d0d0d}
+    footer{padding:28px 0;color:#777168;font-size:11px;letter-spacing:.1em}
+    footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:700px){.links{gap:13px;font-size:11px}.links a:nth-child(2),.links a:nth-child(3){display:none}.hero{min-height:620px}.grid,.about{grid-template-columns:1fr}.section-head{display:block}.section-copy{margin-top:18px}section{padding:72px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#top">HNFAK<span>.</span></a>
+      <div class="links">
+        <a href="#about">ABOUT</a><a href="#fields">WHAT WE DO</a><a href="#contact">CONTACT</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap">
+    <section class="hero" style="border-bottom:0">
+      <div>
+        <div class="eyebrow">Independent creative & technology brand</div>
+        <h1>MAKE IT<br><span>MATTER.</span></h1>
+        <p class="lead">Exploring ideas across digital media, games, software and technology. Built with curiosity. Driven by creativity.</p>
+        <div class="actions">
+          <a class="btn primary" href="#fields">Explore HNFAK</a>
+          <a class="btn" href="https://www.instagram.com/hnfak.world/" target="_blank" rel="noopener">HNFAK WORLD ↗</a>
+        </div>
+        <div class="hero-note">Independent thinking · Digital creation · Worldwide ambition</div>
+      </div>
+    </section>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">01 / About HNFAK</div>
+        <h2>A name for<br>what comes next.</h2>
+      </div>
+      <div>
+        <p class="statement">HNFAK is an independent brand with a focus on creating and building across the digital world.</p>
+        <p>From short-form entertainment to game concepts and software projects, HNFAK is a home for experimentation, original ideas and future-facing work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="fields">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow">02 / Areas of focus</div><h2>Different fields.<br>One identity.</h2></div>
+        <p class="section-copy">A growing creative ecosystem. These are the areas HNFAK is building toward.</p>
+      </div>
+      <div class="grid">
+        <article class="tile"><div class="num">01 — DIGITAL MEDIA</div><h3>Content & Entertainment</h3><p>Short-form video, creative formats and digital entertainment for audiences everywhere.</p></article>
+        <article class="tile"><div class="num">02 — INTERACTIVE</div><h3>Games & Experiences</h3><p>Game concepts and interactive experiences shaped by imagination and experimentation.</p></article>
+        <article class="tile"><div class="num">03 — TECHNOLOGY</div><h3>Software & Innovation</h3><p>Exploring software, web experiences and practical technology ideas.</p></article>
+        <article class="tile"><div class="num">04 — CREATIVE BUSINESS</div><h3>Media & Products</h3><p>Creative communication, brand projects and future physical product ideas.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="eyebrow">03 / Follow the journey</div>
+      <h2>Stay connected.</h2>
+      <p class="section-copy">Follow HNFAK across its social channels as new projects and content take shape.</p>
+      <div class="social">
+        <a href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener">INSTAGRAM · HNFAK38 ↗</a>
+        <a href="https://www.instagram.com/hnfak.world/" target="_blank" rel="noopener">INSTAGRAM · HNFAK WORLD ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year">2026</span> HNFAK. ALL RIGHTS RESERVED.</span><span>INDEPENDENTLY BUILT. ALWAYS CREATING.</span></div></footer>
+</body>
+</html>
