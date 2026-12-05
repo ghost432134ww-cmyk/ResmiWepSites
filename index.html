@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="HNFAK is an independent technology brand exploring artificial intelligence, software development, interactive experiences and digital products.">
-  <meta name="keywords" content="HNFAK, HNFAK Technology, artificial intelligence, software development, digital products, games">
+  <meta name="theme-color" content="#05070c">
+  <meta name="description" content="HNFAK — Yapay zeka, yazılım geliştirme, modern web sistemleri ve dijital ürünler geliştiren bağımsız teknoloji markası.">
+  <meta name="keywords" content="HNFAK, HNFAK Technology, yapay zeka, yazılım geliştirme, web tasarım, dijital ürünler">
   <meta name="author" content="HNFAK">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="HNFAK — Technology Beyond Limits">
-  <meta property="og:description" content="Independent technology. Original ideas. Digital experiences.">
+  <meta property="og:title" content="HNFAK — Sınırların Ötesinde Teknoloji">
+  <meta property="og:description" content="Bağımsız düşünce. Pratik üretim. Modern dijital sistemler.">
   <meta property="og:url" content="https://ghost432134ww-cmyk.github.io/ResmiWepSites/">
   <meta name="twitter:card" content="summary_large_image">
   <title>HNFAK — Technology Beyond Limits</title>
@@ -18,193 +18,1089 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080b12;
-      --bg-soft: #0d121d;
-      --panel: rgba(17, 25, 40, .72);
-      --panel-solid: #111928;
+      --bg: #05070c;
+      --bg-elevated: #0a0f19;
+      --panel: rgba(14, 21, 35, 0.78);
+      --panel-solid: #0e1523;
+      --panel-hover: rgba(20, 30, 49, 0.92);
       --text: #f4f7fb;
-      --muted: #9aa8bd;
-      --line: rgba(174, 197, 230, .14);
-      --blue: #6ee7ff;
-      --blue-2: #5796ff;
+      --muted: #96a5bc;
+      --dim: #66758c;
+      --line: rgba(174, 197, 230, 0.14);
+      --line-strong: rgba(110, 231, 255, 0.34);
+      --cyan: #6ee7ff;
+      --orange: #ff6b00;
       --violet: #a78bfa;
       --green: #8df5c2;
-      --radius: 22px;
-      --max: 1180px;
-      --shadow: 0 24px 90px rgba(0,0,0,.34);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1200px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
     body {
-      margin: 0; color: var(--text); background:
-        radial-gradient(ellipse at 75% 4%, rgba(65,117,255,.16), transparent 32%),
-        radial-gradient(ellipse at 8% 36%, rgba(49,211,238,.08), transparent 27%),
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 5%, rgba(255, 107, 0, 0.11), transparent 32%),
+        radial-gradient(ellipse at 10% 30%, rgba(110, 231, 255, 0.10), transparent 30%),
+        radial-gradient(ellipse at 50% 85%, rgba(167, 139, 250, 0.06), transparent 36%),
         var(--bg);
-      font-family: "Manrope", sans-serif; line-height: 1.65; overflow-x: hidden;
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
+
     body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .17;
-      background-image: linear-gradient(rgba(160,190,230,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(160,190,230,.08) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: linear-gradient(to bottom, black, transparent 80%);
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(rgba(160, 190, 230, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(160, 190, 230, 0.08) 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: linear-gradient(to bottom, black 20%, transparent 92%);
     }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .mono { font-family: "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 11px; font-weight: 500; }
-    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
-    .muted { color: var(--muted); }
-    .gradient-text { color: transparent; background: linear-gradient(100deg, #fff 5%, var(--blue) 48%, #9b9dff 100%); -webkit-background-clip: text; background-clip: text; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .mono {
+      font-family: "DM Mono", monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--orange);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(102deg, #ffffff 6%, var(--cyan) 50%, var(--orange) 104%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* TOPBAR */
     .topbar {
-      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(174,197,230,.1);
-      background: rgba(8,11,18,.78); backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 7, 12, 0.84);
+      backdrop-filter: blur(18px);
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .1em; }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
     .brand-mark {
-      width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(110,231,255,.45);
-      border-radius: 11px; color: var(--blue); font-size: 13px; box-shadow: inset 0 0 20px rgba(110,231,255,.08), 0 0 24px rgba(110,231,255,.08);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(110, 231, 255, 0.42);
+      border-radius: 11px;
+      color: var(--cyan);
+      font-size: 14px;
+      background: linear-gradient(145deg, rgba(110, 231, 255, 0.12), rgba(255, 107, 0, 0.08));
+      box-shadow: inset 0 0 18px rgba(110, 231, 255, 0.08);
     }
-    .brand-name { font-size: 15px; }
-    .brand-name span { color: var(--blue); }
-    .nav-links { display: flex; align-items: center; gap: 30px; }
-    .nav-links a { color: #b8c3d4; font-size: 12px; font-weight: 700; transition: color .2s; }
-    .nav-links a:hover { color: var(--blue); }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px;
-      padding: 12px 19px; font-size: 12px; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s;
+
+    .brand-name {
+      font-size: 15px;
     }
-    .nav-cta, .button-primary { color: #061019; background: linear-gradient(110deg, var(--blue), #9db5ff); box-shadow: 0 8px 30px rgba(87,150,255,.18); }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(87,150,255,.24); }
-    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
-    .hero { min-height: 720px; display: grid; align-items: center; position: relative; padding: 105px 0 95px; }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 54px; }
-    .hero h1 { margin: 23px 0 22px; font-size: clamp(58px, 8.4vw, 112px); line-height: .94; letter-spacing: -.085em; font-weight: 800; }
-    .hero h1 .line-two { display: block; }
-    .hero-copy { max-width: 570px; color: #aab7c9; font-size: 16px; line-height: 1.9; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
-    .button-secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--text); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 48px; color: #7f8da3; font-size: 10px; }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-    .visual-wrap { position: relative; min-height: 440px; display: grid; place-items: center; }
+
+    .brand-name span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #bcc7d8;
+      font-size: 12px;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(110, 231, 255, 0.08);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 0;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #050810;
+      background: linear-gradient(110deg, var(--cyan), #9db8ff);
+      box-shadow: 0 8px 28px rgba(110, 231, 255, 0.18);
+    }
+
+    .button-accent {
+      color: #ffffff;
+      background: linear-gradient(110deg, var(--orange), #ff8e3c);
+      box-shadow: 0 8px 28px rgba(255, 107, 0, 0.22);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(110, 231, 255, 0.4);
+      background: rgba(110, 231, 255, 0.06);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 700px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      padding: 92px 0 82px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero h1 {
+      margin: 20px 0 20px;
+      font-size: clamp(54px, 8vw, 106px);
+      line-height: 0.94;
+      letter-spacing: -0.075em;
+      font-weight: 800;
+    }
+
+    .hero h1 .line-two {
+      display: block;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+      color: #aab7c9;
+      font-size: 16px;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 40px;
+      color: #8493aa;
+      font-size: 10px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    .visual-wrap {
+      position: relative;
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+    }
+
     .orbit {
-      position: absolute; width: min(100%, 440px); aspect-ratio: 1; border: 1px solid rgba(110,231,255,.16);
-      border-radius: 50%; transform: rotate(-24deg);
+      position: absolute;
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(110, 231, 255, 0.18);
+      border-radius: 50%;
+      transform: rotate(-22deg);
+      animation: spinSlow 36s linear infinite;
     }
-    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 11%; border: 1px dashed rgba(167,139,250,.22); border-radius: 50%; }
-    .orbit::after { inset: 23%; border-style: solid; border-color: rgba(110,231,255,.12); }
+
+    .orbit::before,
+    .orbit::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px dashed rgba(255, 107, 0, 0.25);
+      border-radius: 50%;
+    }
+
+    .orbit::after {
+      inset: 25%;
+      border-style: solid;
+      border-color: rgba(110, 231, 255, 0.14);
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
     .core {
-      width: 225px; aspect-ratio: 1; display: grid; place-items: center; position: relative; z-index: 2;
-      border-radius: 42px; transform: rotate(-8deg); border: 1px solid rgba(110,231,255,.42);
-      background: radial-gradient(circle at 30% 20%, rgba(110,231,255,.25), transparent 40%), linear-gradient(145deg, #182b43, #0a111e 70%);
-      box-shadow: 0 0 90px rgba(87,150,255,.22), inset 0 0 50px rgba(110,231,255,.08);
+      width: 220px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 2;
+      border-radius: 40px;
+      transform: rotate(-8deg);
+      border: 1px solid rgba(110, 231, 255, 0.42);
+      background:
+        radial-gradient(circle at 28% 20%, rgba(255, 107, 0, 0.22), transparent 44%),
+        radial-gradient(circle at 75% 80%, rgba(110, 231, 255, 0.16), transparent 46%),
+        linear-gradient(145deg, #16273e, #090e19 72%);
+      box-shadow: var(--shadow), inset 0 0 42px rgba(110, 231, 255, 0.08);
     }
-    .core strong { transform: rotate(8deg); font-size: 58px; letter-spacing: -.1em; }
-    .core strong span { color: var(--blue); }
-    .orbit-node { position: absolute; z-index: 3; width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; color: var(--blue); background: #111d2d; border: 1px solid rgba(110,231,255,.25); box-shadow: var(--shadow); font-size: 19px; }
-    .node-one { top: 9%; right: 15%; } .node-two { bottom: 13%; right: 8%; color: var(--violet); } .node-three { bottom: 18%; left: 8%; color: var(--green); }
-    .floating-label { position: absolute; z-index: 4; padding: 10px 13px; border-radius: 12px; background: rgba(13,20,33,.88); border: 1px solid var(--line); color: #b9c7da; font: 10px "DM Mono", monospace; letter-spacing: .08em; }
-    .label-one { top: 17%; left: 0; } .label-two { bottom: 9%; right: 0; }
-    .scroll-cue { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #66758c; font: 9px "DM Mono", monospace; letter-spacing: .2em; }
-    .section { padding: 110px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 42px; }
-    .section-head h2 { max-width: 670px; margin: 13px 0 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; letter-spacing: -.065em; }
-    .section-head p { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+
+    .core strong {
+      transform: rotate(8deg);
+      font-size: 54px;
+      letter-spacing: -0.09em;
+    }
+
+    .core strong span {
+      color: var(--orange);
+    }
+
+    .orbit-node {
+      position: absolute;
+      z-index: 3;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #0f1928;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      font-size: 18px;
+    }
+
+    .node-one {
+      top: 10%;
+      right: 14%;
+      color: var(--cyan);
+    }
+
+    .node-two {
+      bottom: 13%;
+      right: 8%;
+      color: var(--orange);
+    }
+
+    .node-three {
+      bottom: 17%;
+      left: 8%;
+      color: var(--green);
+    }
+
+    .floating-label {
+      position: absolute;
+      z-index: 4;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(11, 18, 30, 0.9);
+      border: 1px solid var(--line);
+      color: #c1cee0;
+      font: 10px "DM Mono", monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .label-one {
+      top: 16%;
+      left: 0;
+    }
+
+    .label-two {
+      bottom: 9%;
+      right: 0;
+    }
+
+    /* METRICS STRIP */
+    .metrics-strip {
+      padding: 26px 0;
+      border-block: 1px solid var(--line);
+      background: rgba(10, 15, 25, 0.55);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .metric-item {
+      padding: 10px 14px;
+      border-left: 2px solid rgba(110, 231, 255, 0.25);
+    }
+
+    .metric-value {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 104px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 32px;
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      max-width: 660px;
+      margin: 12px 0 0;
+      font-size: clamp(34px, 4.8vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+    }
+
+    .section-head p {
+      max-width: 370px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    /* ABOUT */
     .about-panel {
-      display: grid; grid-template-columns: .75fr 1.25fr; gap: 50px; padding: 48px; border-radius: var(--radius);
-      background: linear-gradient(130deg, rgba(25,43,67,.76), rgba(13,19,31,.78)); border: 1px solid var(--line); box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 44px;
+      padding: 44px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(21, 35, 56, 0.78), rgba(11, 17, 29, 0.86));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
     }
-    .about-index { color: var(--blue); font: 12px "DM Mono", monospace; }
-    .about-panel h3 { margin: 12px 0; font-size: 30px; line-height: 1.15; letter-spacing: -.05em; }
-    .about-text { color: #aab7c9; font-size: 14px; line-height: 2; }
-    .about-text p { margin: 0 0 14px; }
-    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+    .about-index {
+      color: var(--orange);
+      font: 12px "DM Mono", monospace;
+    }
+
+    .about-panel h3 {
+      margin: 12px 0 14px;
+      font-size: 29px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font: 10px "DM Mono", monospace;
+      color: var(--cyan);
+      background: rgba(110, 231, 255, 0.08);
+      border: 1px solid rgba(110, 231, 255, 0.2);
+    }
+
+    .about-text {
+      color: #b0bdd0;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+
+    .about-text p {
+      margin: 0 0 14px;
+    }
+
+    /* FOCUS GRID */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
     .focus-card {
-      min-height: 235px; position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--line);
-      border-radius: 19px; background: linear-gradient(145deg, rgba(19,29,45,.88), rgba(12,17,28,.88)); transition: transform .25s, border-color .25s;
+      min-height: 230px;
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, rgba(17, 26, 42, 0.88), rgba(10, 15, 25, 0.9));
+      transition: transform 0.24s, border-color 0.24s, background 0.24s;
     }
-    .focus-card:hover { transform: translateY(-5px); border-color: rgba(110,231,255,.4); }
-    .card-number { color: #71819a; font: 10px "DM Mono", monospace; }
-    .card-icon { width: 46px; height: 46px; margin: 25px 0 17px; display: grid; place-items: center; border-radius: 14px; color: var(--blue); background: rgba(110,231,255,.08); border: 1px solid rgba(110,231,255,.16); font-size: 20px; }
-    .focus-card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.03em; }
-    .focus-card p { max-width: 430px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
-    .card-arrow { position: absolute; top: 27px; right: 27px; color: #73829a; }
-    .projects { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
-    .project-feature {
-      min-height: 390px; padding: 34px; border-radius: var(--radius); position: relative; overflow: hidden;
-      border: 1px solid rgba(110,231,255,.22); background:
-      radial-gradient(circle at 80% 20%, rgba(87,150,255,.25), transparent 35%),
-      linear-gradient(140deg, #14253b, #0d1421 72%);
+
+    .focus-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      background: var(--panel-hover);
     }
-    .project-feature::after { content: "AI"; position: absolute; right: -12px; bottom: -92px; color: rgba(110,231,255,.055); font-size: 290px; font-weight: 800; letter-spacing: -.12em; }
-    .project-tag { display: inline-flex; border: 1px solid rgba(110,231,255,.24); border-radius: 99px; padding: 7px 11px; color: var(--blue); font: 9px "DM Mono", monospace; letter-spacing: .1em; }
-    .project-feature h3 { max-width: 420px; margin: 75px 0 13px; font-size: 42px; line-height: 1; letter-spacing: -.07em; position: relative; z-index: 1; }
-    .project-feature p { max-width: 440px; color: #aab7c9; font-size: 13px; line-height: 1.9; position: relative; z-index: 1; }
-    .project-stack { display: grid; gap: 16px; }
-    .project-small { padding: 27px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); }
-    .project-small h3 { margin: 14px 0 7px; font-size: 20px; }
-    .project-small p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .project-status { color: var(--green); font: 9px "DM Mono", monospace; letter-spacing: .1em; }
-    .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
-    .principle { padding: 30px 28px 30px 0; }
-    .principle + .principle { padding-left: 28px; border-left: 1px solid var(--line); }
-    .principle strong { display: block; margin-bottom: 9px; font-size: 16px; }
-    .principle p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
-    .contact-box {
-      position: relative; overflow: hidden; padding: 65px; border-radius: 26px; border: 1px solid rgba(110,231,255,.22);
-      background: radial-gradient(ellipse at 90% 0%, rgba(87,150,255,.22), transparent 42%), linear-gradient(125deg, #14243a, #0d1420);
+
+    .card-number {
+      color: var(--dim);
+      font: 10px "DM Mono", monospace;
     }
-    .contact-box h2 { max-width: 700px; margin: 15px 0; font-size: clamp(38px, 6vw, 68px); line-height: 1; letter-spacing: -.07em; }
-    .contact-box p { max-width: 530px; color: #aab7c9; font-size: 14px; line-height: 1.9; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    footer { padding: 35px 0; border-top: 1px solid var(--line); }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-    .footer-copy { color: #718099; font: 9px "DM Mono", monospace; letter-spacing: .1em; }
-    .footer-links { display: flex; gap: 20px; color: #9aa8bd; font-size: 11px; }
-    .footer-links a:hover { color: var(--blue); }
-    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    @media (max-width: 850px) {
-      .hero { min-height: auto; padding: 85px 0 100px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
-      .visual-wrap { min-height: 370px; }
-      .section-head { display: block; }
-      .section-head p { margin-top: 18px; }
-      .about-panel { grid-template-columns: 1fr; gap: 20px; padding: 32px; }
-      .projects { grid-template-columns: 1fr; }
-      .principles { grid-template-columns: 1fr; }
-      .principle, .principle + .principle { padding: 23px 0; border-left: 0; }
-      .principle + .principle { border-top: 1px solid var(--line); }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      margin: 22px 0 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--cyan);
+      background: rgba(110, 231, 255, 0.08);
+      border: 1px solid rgba(110, 231, 255, 0.18);
+      font-size: 20px;
     }
-    @media (max-width: 620px) {
-      .container { width: min(100% - 34px, var(--max)); }
-      .nav { min-height: 68px; }
-      .menu-toggle { display: inline-flex; }
-      .nav-cta { display: none; }
-      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px; background: #0b111c; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 19px; }
-      .nav-links.open { display: flex; }
-      .hero { padding-top: 70px; }
-      .hero h1 { font-size: clamp(55px, 17vw, 82px); }
-      .hero-copy { font-size: 14px; }
-      .hero-meta { gap: 13px; margin-top: 34px; }
-      .visual-wrap { min-height: 315px; }
-      .orbit { width: 300px; }
-      .core { width: 155px; border-radius: 30px; }
-      .core strong { font-size: 42px; }
-      .orbit-node { width: 43px; height: 43px; border-radius: 13px; }
-      .floating-label { font-size: 8px; }
-      .section { padding: 78px 0; }
-      .focus-grid { grid-template-columns: 1fr; }
-      .focus-card { min-height: 210px; }
-      .project-feature { min-height: 350px; padding: 26px; }
-      .project-feature h3 { margin-top: 65px; font-size: 36px; }
-      .contact-box { padding: 36px 25px; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
+
+    .focus-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      letter-spacing: -0.03em;
     }
+
+    .focus-card p {
+      max-width: 440px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .card-arrow {
+      position: absolute;
+      top: 26px;
+      right: 26px;
+      color: var(--dim);
+    }
+
+    /* PROJECTS */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(110, 231, 255, 0.35);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      border-color: var(--orange);
+      color: #ffffff;
+      background: rgba(255, 107, 0, 0.18);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+      padding: 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(16, 25, 40, 0.88), rgba(10, 15, 25, 0.92));
+      transition: transform 0.24s, border-color 0.24s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--line-strong);
+    }
+
+    .project-card.featured {
+      grid-column: span 2;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(255, 107, 0, 0.18), transparent 36%),
+        linear-gradient(140deg, #14253c, #0b111d 76%);
+      border-color: rgba(110, 231, 255, 0.26);
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .project-status {
+      color: var(--green);
+      font: 9px "DM Mono", monospace;
+    }
+
+    .project-cat {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(110, 231, 255, 0.24);
+      color: var(--cyan);
+      font: 9px "DM Mono", monospace;
+    }
+
+    .project-card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    .project-card.featured h3 {
+      font-size: 32px;
+    }
+
+    .project-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tech-stack {
+      color: #8493aa;
+      font: 10px "DM Mono", monospace;
+    }
+
+    .inspect-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .inspect-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* PRINCIPLES */
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-block: 1px solid var(--line);
+    }
+
+    .principle {
+      padding: 32px 28px 32px 0;
+    }
+
+    .principle + .principle {
+      padding-left: 28px;
+      border-left: 1px solid var(--line);
+    }
+
+    .principle strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    /* CONTACT */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding: 48px;
+      border-radius: 26px;
+      border: 1px solid rgba(110, 231, 255, 0.24);
+      background:
+        radial-gradient(ellipse at 92% 0%, rgba(255, 107, 0, 0.16), transparent 44%),
+        linear-gradient(130deg, #132338, #0b111c);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-info h2 {
+      margin: 14px 0 16px;
+      font-size: clamp(34px, 4.6vw, 54px);
+      line-height: 1.03;
+      letter-spacing: -0.06em;
+    }
+
+    .contact-info p {
+      color: #aab7c9;
+      font-size: 14px;
+      line-height: 1.85;
+      margin: 0 0 24px;
+    }
+
+    .direct-channels {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .channel-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: rgba(8, 12, 20, 0.65);
+    }
+
+    .channel-meta span {
+      display: block;
+      font: 10px "DM Mono", monospace;
+      color: var(--dim);
+    }
+
+    .channel-meta strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+      padding: 26px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: rgba(7, 11, 18, 0.72);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font: 10px "DM Mono", monospace;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #0b1220;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+
+    .form-status {
+      font-size: 12px;
+      color: var(--green);
+      min-height: 18px;
+    }
+
+    /* MODAL */
+    dialog.modal {
+      width: min(560px, calc(100% - 32px));
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      background: var(--panel-solid);
+      color: var(--text);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    dialog.modal::backdrop {
+      background: rgba(2, 4, 8, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 11px;
+    }
+
+    .modal-list {
+      margin: 16px 0 22px;
+      padding-left: 18px;
+      color: #b7c4d6;
+      font-size: 13px;
+    }
+
+    .modal-list li {
+      margin-bottom: 6px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      color: var(--dim);
+      font: 10px "DM Mono", monospace;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      color: var(--cyan);
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-panel,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: span 2;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(100% - 32px, var(--max));
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: #080d17;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-actions .button {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 68px 0 64px;
+      }
+
+      .visual-wrap {
+        min-height: 310px;
+      }
+
+      .orbit {
+        width: 290px;
+      }
+
+      .core {
+        width: 156px;
+        border-radius: 30px;
+      }
+
+      .core strong {
+        font-size: 40px;
+      }
+
+      .focus-grid,
+      .projects-grid,
+      .principles,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card.featured {
+        grid-column: span 1;
+      }
+
+      .principle,
+      .principle + .principle {
+        padding: 22px 0;
+        border-left: 0;
+      }
+
+      .principle + .principle {
+        border-top: 1px solid var(--line);
+      }
+
+      .about-panel,
+      .contact-layout {
+        padding: 28px 22px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
   </style>
   <script type="application/ld+json">
@@ -213,16 +1109,10 @@
     "@type": "Organization",
     "name": "HNFAK",
     "url": "https://ghost432134ww-cmyk.github.io/ResmiWepSites/",
-    "description": "An independent technology brand exploring artificial intelligence, software development, interactive experiences and digital products.",
+    "email": "hnfak38@gmail.com",
+    "description": "Independent technology brand building AI workflows, web platforms, digital utilities and interactive experiences.",
     "sameAs": [
       "https://www.instagram.com/hnfak38/"
-    ],
-    "knowsAbout": [
-      "Artificial intelligence",
-      "Software development",
-      "Web technologies",
-      "Digital products",
-      "Interactive entertainment"
     ]
   }
   </script>
@@ -230,17 +1120,23 @@
 <body>
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#home" aria-label="HNFAK home">
-        <span class="brand-mark">H</span><span class="brand-name">HNFAK<span>.</span></span>
+      <a class="brand" href="#home" aria-label="HNFAK Ana Sayfa">
+        <span class="brand-mark">H</span>
+        <span class="brand-name">HNFAK<span>.</span></span>
       </a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#about">ABOUT</a>
-        <a href="#focus">TECHNOLOGY</a>
-        <a href="#projects">PROJECTS</a>
-        <a href="#contact">CONTACT</a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Ana navigasyon">
+        <a href="#about" data-i18n="nav_about">HAKKIMIZDA</a>
+        <a href="#focus" data-i18n="nav_focus">TEKNOLOJİ</a>
+        <a href="#projects" data-i18n="nav_projects">PROJELER</a>
+        <a href="#contact" data-i18n="nav_contact">İLETİŞİM</a>
       </nav>
-      <a class="nav-cta" href="#projects">EXPLORE HNFAK <span>↗</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Dil değiştir">EN</button>
+        <a class="button button-primary" href="#contact" data-i18n="nav_cta">İLETİŞİME GEÇ ↗</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
+      </div>
     </div>
   </header>
 
@@ -248,46 +1144,83 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow mono">INDEPENDENT TECHNOLOGY BRAND</span>
-          <h1><span class="gradient-text">THINK.</span><span class="line-two">BUILD.</span><span class="line-two gradient-text">EVOLVE.</span></h1>
-          <p class="hero-copy">HNFAK explores the next possibilities of technology through artificial intelligence, software development and original digital experiences. Independent thinking. Practical creation. Forward momentum.</p>
+          <span class="eyebrow mono" data-i18n="hero_eyebrow">BAĞIMSIZ TEKNOLOJİ MARKASI</span>
+          <h1>
+            <span class="gradient-text" data-i18n="hero_l1">DÜŞÜN.</span>
+            <span class="line-two" data-i18n="hero_l2">GELİŞTİR.</span>
+            <span class="line-two gradient-text" data-i18n="hero_l3">İLERLE.</span>
+          </h1>
+          <p class="hero-copy" data-i18n="hero_copy">
+            HNFAK; yapay zeka iş akışları, modern web sistemleri, otomasyon araçları ve özgün dijital deneyimler üreten bağımsız bir teknoloji markasıdır.
+          </p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#focus">DISCOVER OUR FOCUS <span>↗</span></a>
-            <a class="button button-secondary" href="#about">ABOUT HNFAK</a>
+            <a class="button button-primary" href="#projects" data-i18n="hero_btn1">PROJELERİ İNCELE ↗</a>
+            <a class="button button-secondary" href="mailto:hnfak38@gmail.com">hnfak38@gmail.com</a>
           </div>
           <div class="hero-meta mono">
-            <span><i class="status-dot"></i> BUILT INDEPENDENTLY</span>
-            <span>IDEAS INTO DIGITAL REALITY</span>
+            <span><i class="status-dot"></i> <span data-i18n="hero_status">AKTİF ÜRETİM DÖNGÜSÜ</span></span>
+            <span data-i18n="hero_submeta">FİKİRDEN ÇALIŞAN ÜRÜNE</span>
           </div>
         </div>
-        <div class="visual-wrap" aria-label="Abstract HNFAK technology visual">
+
+        <div class="visual-wrap" aria-label="HNFAK sistem görseli">
           <div class="orbit"></div>
           <div class="core"><strong>HN<span>F</span>AK</strong></div>
           <div class="orbit-node node-one">⌘</div>
           <div class="orbit-node node-two">✳</div>
           <div class="orbit-node node-three">⌁</div>
           <div class="floating-label label-one">SYSTEM / 001</div>
-          <div class="floating-label label-two">IDEAS IN MOTION</div>
+          <div class="floating-label label-two">HNFAK CORE</div>
         </div>
       </div>
-      <div class="scroll-cue mono">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Sistem özeti">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <span class="metric-value">04</span>
+          <span class="metric-label" data-i18n="m1">Ana Teknoloji Alanı</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">100%</span>
+          <span class="metric-label" data-i18n="m2">Bağımsız Geliştirme</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">AI + WEB</span>
+          <span class="metric-label" data-i18n="m3">Hibrit Ürün Mimarisi</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">24/7</span>
+          <span class="metric-label" data-i18n="m4">Doğrudan İletişim Kanalı</span>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="eyebrow mono">01 / THE BRAND</span><h2>Technology starts<br>with <span class="gradient-text">a question.</span></h2></div>
-          <p>We believe useful technology begins with curiosity, grows through experimentation and earns its place by solving real problems.</p>
+          <div>
+            <span class="eyebrow mono" data-i18n="about_eyebrow">01 / MARKA YAKLAŞIMI</span>
+            <h2 data-i18n="about_title">Teknoloji doğru <span class="gradient-text">soruyla başlar.</span></h2>
+          </div>
+          <p data-i18n="about_lead">Süslü vaatler yerine gerçek ihtiyaca cevap veren, hızlı test edilen ve çalışan dijital çözümler üretiyoruz.</p>
         </div>
+
         <div class="about-panel reveal">
           <div>
             <span class="about-index">HNFAK / 2026</span>
-            <h3>An independent mindset.<br>A digital-first vision.</h3>
+            <h3 data-i18n="about_card_title">Bağımsız zihin.<br>Sistem odaklı üretim.</h3>
+            <div class="about-tags">
+              <span class="chip">AI WORKFLOWS</span>
+              <span class="chip">FULL-STACK WEB</span>
+              <span class="chip">AUTOMATION</span>
+              <span class="chip">INTERACTIVE</span>
+            </div>
           </div>
           <div class="about-text">
-            <p>HNFAK is an independent technology brand focused on exploring and developing digital products, software concepts and interactive experiences.</p>
-            <p>Our work brings together artificial intelligence, web technologies, creative experimentation and game development. Each project is an opportunity to test an idea, learn through building and create something with a clear purpose.</p>
-            <p class="muted">We are building step by step. The focus is not on promises, but on ideas turned into real work.</p>
+            <p data-i18n="about_p1">HNFAK; yapay zeka destekli araçlar, web platformları, kurumsal dijital arayüzler ve etkileşimli yazılımlar geliştiren bağımsız bir teknoloji markasıdır.</p>
+            <p data-i18n="about_p2">Her proje; fikri analiz etme, hızlı prototipleme, test etme ve sahada kullanılabilir hale getirme disipliniyle inşa edilir.</p>
+            <p class="muted" data-i18n="about_p3">Odak noktamız teori değil, doğrudan çalışan ve değer üreten sistemlerdir.</p>
           </div>
         </div>
       </div>
@@ -296,29 +1229,44 @@
     <section class="section" id="focus">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="eyebrow mono">02 / WHAT WE EXPLORE</span><h2>One vision.<br><span class="gradient-text">Multiple frontiers.</span></h2></div>
-          <p>HNFAK works across connected fields of technology. Each discipline contributes to a wider digital ecosystem.</p>
+          <div>
+            <span class="eyebrow mono" data-i18n="focus_eyebrow">02 / ÇALIŞMA ALANLARI</span>
+            <h2 data-i18n="focus_title">Tek vizyon.<br><span class="gradient-text">Dört ana katman.</span></h2>
+          </div>
+          <p data-i18n="focus_lead">Birbirini besleyen yazılım ve yapay zeka disiplinleriyle modüler bir ekosistem kuruyoruz.</p>
         </div>
+
         <div class="focus-grid">
           <article class="focus-card reveal">
-            <span class="card-number">01 / INTELLIGENCE</span><span class="card-arrow">↗</span>
-            <div class="card-icon">✳</div><h3>Artificial Intelligence</h3>
-            <p>Exploring AI-powered tools, creative workflows and accessible intelligent experiences.</p>
+            <span class="card-number">01 / INTELLIGENCE</span>
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">✳</div>
+            <h3 data-i18n="f1_t">Yapay Zeka Sistemleri</h3>
+            <p data-i18n="f1_d">Kod üretimi, içerik otomasyonu ve günlük iş akışlarını hızlandıran pratik yapay zeka arayüzleri.</p>
           </article>
+
           <article class="focus-card reveal">
-            <span class="card-number">02 / ENGINEERING</span><span class="card-arrow">↗</span>
-            <div class="card-icon">⌘</div><h3>Software Development</h3>
-            <p>Web applications, digital platforms and practical software concepts built around real needs.</p>
+            <span class="card-number">02 / ENGINEERING</span>
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">⌘</div>
+            <h3 data-i18n="f2_t">Web & Yazılım Geliştirme</h3>
+            <p data-i18n="f2_d">İşletmeler ve markalar için yüksek performanslı, karanlık mod odaklı modern web platformları.</p>
           </article>
+
           <article class="focus-card reveal">
-            <span class="card-number">03 / INTERACTIVE</span><span class="card-arrow">↗</span>
-            <div class="card-icon">◈</div><h3>Games & Experiences</h3>
-            <p>Interactive worlds, gameplay concepts and experiments that connect technology with imagination.</p>
+            <span class="card-number">03 / INTERACTIVE</span>
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">◈</div>
+            <h3 data-i18n="f3_t">Oyun & Etkileşim</h3>
+            <p data-i18n="f3_d">Tarayıcı tabanlı mekanikler, simülasyon fikirleri ve etkileşimli dijital prototipler.</p>
           </article>
+
           <article class="focus-card reveal">
-            <span class="card-number">04 / DIGITAL</span><span class="card-arrow">↗</span>
-            <div class="card-icon">⌁</div><h3>Digital Innovation</h3>
-            <p>New formats, creative technology and digital products with room to evolve.</p>
+            <span class="card-number">04 / AUTOMATION</span>
+            <span class="card-arrow">↗</span>
+            <div class="card-icon">⌁</div>
+            <h3 data-i18n="f4_t">Dijital Araçlar & Otomasyon</h3>
+            <p data-i18n="f4_d">Dosya işleme, arşivleme, veri düzenleme ve tekrarlayan görevleri sıfırlayan özel araçlar.</p>
           </article>
         </div>
       </div>
@@ -327,27 +1275,96 @@
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="eyebrow mono">03 / SELECTED DIRECTIONS</span><h2>Ideas are only<br>the <span class="gradient-text">beginning.</span></h2></div>
-          <p>A look at the areas and concepts shaping the HNFAK ecosystem. Development status is stated transparently.</p>
-        </div>
-        <div class="projects">
-          <article class="project-feature reveal">
-            <span class="project-tag">AI / EXPERIMENTAL DEVELOPMENT</span>
-            <h3>HNFAK AI</h3>
-            <p>An exploration into AI-assisted creative and digital workflows. The goal is to make powerful tools easier to approach and useful in everyday creation.</p>
-          </article>
-          <div class="project-stack">
-            <article class="project-small reveal">
-              <span class="project-status">● GAME DEVELOPMENT / CONCEPT</span>
-              <h3>HNFAK Games</h3>
-              <p>Original game ideas and interactive prototypes, from short browser experiences to larger game worlds.</p>
-            </article>
-            <article class="project-small reveal">
-              <span class="project-status">● DIGITAL PRODUCTS / EXPLORATION</span>
-              <h3>HNFAK Digital</h3>
-              <p>Web experiences, software concepts and digital solutions designed to turn practical ideas into usable products.</p>
-            </article>
+          <div>
+            <span class="eyebrow mono" data-i18n="proj_eyebrow">03 / PROJE EKOSİSTEMİ</span>
+            <h2 data-i18n="proj_title">Geliştirilen modüller ve <span class="gradient-text">sistemler.</span></h2>
           </div>
+          <p data-i18n="proj_lead">Kategoriye göre filtreleyebilir veya her modülün teknik kapsamını inceleyebilirsiniz.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Proje filtreleri">
+          <button class="filter-btn active" data-filter="all" type="button" data-i18n="flt_all">TÜMÜ</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI</button>
+          <button class="filter-btn" data-filter="web" type="button">WEB</button>
+          <button class="filter-btn" data-filter="tools" type="button" data-i18n="flt_tools">ARAÇLAR</button>
+          <button class="filter-btn" data-filter="games" type="button" data-i18n="flt_games">OYUN</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card featured reveal" data-category="ai" data-id="hnfak-ai">
+            <div>
+              <div class="project-top">
+                <span class="project-status">● ACTIVE / SYSTEM</span>
+                <span class="project-cat">AI WORKFLOW</span>
+              </div>
+              <h3>HNFAK AI System</h3>
+              <p data-i18n="p1_desc">Çoklu yapay zeka API entegrasyonu ile anlık kod üretimi, canlı önizleme ve istem mühendisliği sunan tarayıcı tabanlı üretim ortamı.</p>
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">HTML · JS · GEMINI / OPENAI API</span>
+              <button class="inspect-btn" type="button" data-i18n="inspect">DETAYI GÖR ↗</button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web" data-id="hnfak-web">
+            <div>
+              <div class="project-top">
+                <span class="project-status">● PRODUCTION</span>
+                <span class="project-cat">WEB PLATFORM</span>
+              </div>
+              <h3>HNFAK Web Studio</h3>
+              <p data-i18n="p2_desc">Yerel ve uluslararası işletmeler için hızlı açılan, mobil uyumlu, SEO destekli özel web arayüzleri.</p>
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">UI/UX · SEO · RESPONSIVE</span>
+              <button class="inspect-btn" type="button" data-i18n="inspect">DETAYI GÖR ↗</button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="tools" data-id="hnfak-scan">
+            <div>
+              <div class="project-top">
+                <span class="project-status">● DEPLOYED</span>
+                <span class="project-cat">AUTOMATION</span>
+              </div>
+              <h3>HNFAK Scan & Cloud</h3>
+              <p data-i18n="p3_desc">Toplu belge dönüştürme, arşivleme ve bulut tabanlı dosya erişimi için geliştirilen otomasyon araçları.</p>
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">PYTHON · DRIVE API · WEB</span>
+              <button class="inspect-btn" type="button" data-i18n="inspect">DETAYI GÖR ↗</button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="games" data-id="hnfak-games">
+            <div>
+              <div class="project-top">
+                <span class="project-status">● PROTOTYPE</span>
+                <span class="project-cat">INTERACTIVE</span>
+              </div>
+              <h3>HNFAK Games Lab</h3>
+              <p data-i18n="p4_desc">Tarayıcı tabanlı bulmaca mekanikleri, simülasyon deneyleri ve etkileşimli mini oyun prototipleri.</p>
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">CANVAS · JS · GAME LOGIC</span>
+              <button class="inspect-btn" type="button" data-i18n="inspect">DETAYI GÖR ↗</button>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="web" data-id="hnfak-media">
+            <div>
+              <div class="project-top">
+                <span class="project-status">● EXPERIMENTAL</span>
+                <span class="project-cat">MEDIA & UI</span>
+              </div>
+              <h3>HNFAK Media & Portal</h3>
+              <p data-i18n="p5_desc">Karanlık tema ve özel ses görselleştirici bileşenleriyle tasarlanmış web medya arayüzleri.</p>
+            </div>
+            <div class="project-footer">
+              <span class="tech-stack">WEB AUDIO API · DARK UI</span>
+              <button class="inspect-btn" type="button" data-i18n="inspect">DETAYI GÖR ↗</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -355,28 +1372,91 @@
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
-          <div><span class="eyebrow mono">04 / OUR APPROACH</span><h2>Built on <span class="gradient-text">principles.</span></h2></div>
-          <p>We value clear thinking, honest progress and the discipline to keep improving.</p>
+          <div>
+            <span class="eyebrow mono" data-i18n="prin_eyebrow">04 / ÇALIŞMA İLKELERİ</span>
+            <h2 data-i18n="prin_title">Disiplin üzerine <span class="gradient-text">kurulu yapı.</span></h2>
+          </div>
+          <p data-i18n="prin_lead">Her projede net iletişim, ölçülebilir ilerleme ve sürdürülebilir kod kalitesi esastır.</p>
         </div>
+
         <div class="principles reveal">
-          <div class="principle"><strong>Curiosity first</strong><p>Ask better questions. Explore unfamiliar ideas. Keep learning.</p></div>
-          <div class="principle"><strong>Build with purpose</strong><p>Give every experiment a reason to exist and a problem to explore.</p></div>
-          <div class="principle"><strong>Progress in public</strong><p>Show real work, communicate clearly and let results speak over claims.</p></div>
+          <div class="principle">
+            <strong data-i18n="pr1_t">Önce Net Problem</strong>
+            <p data-i18n="pr1_d">Gereksiz karmaşıklıktan kaçınır, doğrudan çözüme odaklanan yalın sistemler kurarız.</p>
+          </div>
+          <div class="principle">
+            <strong data-i18n="pr2_t">Hızlı Prototip, Gerçek Test</strong>
+            <p data-i18n="pr2_d">Fikirleri kağıt üzerinde bekletmek yerine kısa sürede çalışan sürüme dönüştürürüz.</p>
+          </div>
+          <div class="principle">
+            <strong data-i18n="pr3_t">Şeffaf İlerleme</strong>
+            <p data-i18n="pr3_d">Sürecin her aşamasında gerçek durumu paylaşır, abartı yerine somut çıktı sunarız.</p>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-box reveal">
-          <span class="eyebrow mono">05 / CONNECT WITH HNFAK</span>
-          <h2>Let's build what<br><span class="gradient-text">comes next.</span></h2>
-          <p>Follow the development of HNFAK and discover new projects, experiments and releases as they take shape.</p>
-          <div class="contact-actions">
-            <a class="button button-primary" href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">FOLLOW HNFAK <span>↗</span></a>
-            <a class="button button-secondary" href="mailto: hnfak38@gmail.com">CONTACT BY EMAIL</a>
+        <div class="contact-layout reveal">
+          <div class="contact-info">
+            <span class="eyebrow mono" data-i18n="cnt_eyebrow">05 / DOĞRUDAN İLETİŞİM</span>
+            <h2 data-i18n="cnt_title">Birlikte yeni bir <span class="gradient-text">sistem kuralım.</span></h2>
+            <p data-i18n="cnt_desc">Web sitesi, özel yazılım aracı, otomasyon veya iş birliği talepleriniz için e-posta veya Instagram üzerinden doğrudan ulaşabilirsiniz.</p>
+
+            <div class="direct-channels">
+              <div class="channel-box">
+                <div class="channel-meta">
+                  <span>OFFICIAL EMAIL</span>
+                  <strong>hnfak38@gmail.com</strong>
+                </div>
+                <button class="lang-btn" id="copyEmailBtn" type="button" data-i18n="copy_btn">KOPYALA</button>
+              </div>
+              <div class="channel-box">
+                <div class="channel-meta">
+                  <span>INSTAGRAM</span>
+                  <strong>@hnfak38</strong>
+                </div>
+                <a class="lang-btn" href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">AÇ ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <a class="button button-primary" href="mailto:hnfak38@gmail.com?subject=HNFAK%20Proje%20Talebi" data-i18n="mail_btn">E-POSTA GÖNDER ↗</a>
+              <a class="button button-accent" href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer" data-i18n="ig_btn">INSTAGRAM'DAN YAZ ↗</a>
+            </div>
           </div>
-          <p class="muted" style="font-size:10px;margin-top:16px">If the email address is not active, replace it with your official contact address before publishing.</p>
+
+          <form class="contact-form" id="projectForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="senderName" data-i18n="lbl_name">AD SOYAD / MARKA</label>
+                <input id="senderName" name="name" type="text" required placeholder="Örn: Ahmet Yılmaz">
+              </div>
+              <div class="field">
+                <label for="senderEmail" data-i18n="lbl_email">E-POSTA ADRESİNİZ</label>
+                <input id="senderEmail" name="email" type="email" required placeholder="ornek@mail.com">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="projectType" data-i18n="lbl_type">PROJE TÜRÜ</label>
+              <select id="projectType" name="type">
+                <option value="Web Tasarım & Geliştirme">Web Tasarım & Geliştirme</option>
+                <option value="Yapay Zeka & Otomasyon">Yapay Zeka & Otomasyon</option>
+                <option value="Özel Yazılım Aracı">Özel Yazılım Aracı</option>
+                <option value="İş Birliği / Diğer">İş Birliği / Diğer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="projectMsg" data-i18n="lbl_msg">PROJE DETAYI</label>
+              <textarea id="projectMsg" name="message" required placeholder="İhtiyacınızı kısaca özetleyin..."></textarea>
+            </div>
+
+            <button class="button button-primary" type="submit" data-i18n="form_submit">TALEBİ E-POSTA İLE OLUŞTUR ↗</button>
+            <div class="form-status" id="formStatus" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -384,27 +1464,403 @@
 
   <footer>
     <div class="container footer-inner">
-      <a class="brand" href="#home"><span class="brand-mark">H</span><span class="brand-name">HNFAK<span>.</span></span></a>
-      <div class="footer-copy">© <span id="year">2026</span> HNFAK. INDEPENDENTLY BUILT. ALWAYS EVOLVING.</div>
-      <div class="footer-links"><a href="#about">ABOUT</a><a href="#focus">TECHNOLOGY</a><a href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div>
+      <a class="brand" href="#home">
+        <span class="brand-mark">H</span>
+        <span class="brand-name">HNFAK<span>.</span></span>
+      </a>
+      <div class="footer-copy">© <span id="year">2026</span> HNFAK — hnfak38@gmail.com</div>
+      <div class="footer-links">
+        <a href="#about" data-i18n="nav_about">HAKKIMIZDA</a>
+        <a href="#projects" data-i18n="nav_projects">PROJELER</a>
+        <a href="mailto:hnfak38@gmail.com">E-POSTA</a>
+        <a href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+      </div>
     </div>
   </footer>
 
+  <dialog class="modal" id="projectModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <span class="eyebrow mono" id="modalStage">MODULE</span>
+      <button class="modal-close" id="closeModal" type="button" aria-label="Kapat">✕</button>
+    </div>
+    <h3 id="modalTitle" style="margin:0 0 10px;font-size:26px;"></h3>
+    <p id="modalDesc" class="muted" style="margin:0;font-size:14px;"></p>
+    <ul class="modal-list" id="modalFeatures"></ul>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <a class="button button-primary" id="modalMailLink" href="mailto:hnfak38@gmail.com">BU MODÜL İÇİN İLETİŞİME GEÇ ↗</a>
+      <button class="button button-secondary" id="modalCloseSecondary" type="button">KAPAT</button>
+    </div>
+  </dialog>
+
   <script>
+    const EMAIL_ADDRESS = "hnfak38@gmail.com";
+
+    const i18n = {
+      tr: {
+        nav_about: "HAKKIMIZDA",
+        nav_focus: "TEKNOLOJİ",
+        nav_projects: "PROJELER",
+        nav_contact: "İLETİŞİM",
+        nav_cta: "İLETİŞİME GEÇ ↗",
+        hero_eyebrow: "BAĞIMSIZ TEKNOLOJİ MARKASI",
+        hero_l1: "DÜŞÜN.",
+        hero_l2: "GELİŞTİR.",
+        hero_l3: "İLERLE.",
+        hero_copy: "HNFAK; yapay zeka iş akışları, modern web sistemleri, otomasyon araçları ve özgün dijital deneyimler üreten bağımsız bir teknoloji markasıdır.",
+        hero_btn1: "PROJELERİ İNCELE ↗",
+        hero_status: "AKTİF ÜRETİM DÖNGÜSÜ",
+        hero_submeta: "FİKİRDEN ÇALIŞAN ÜRÜNE",
+        m1: "Ana Teknoloji Alanı",
+        m2: "Bağımsız Geliştirme",
+        m3: "Hibrit Ürün Mimarisi",
+        m4: "Doğrudan İletişim Kanalı",
+        about_eyebrow: "01 / MARKA YAKLAŞIMI",
+        about_title: 'Teknoloji doğru <span class="gradient-text">soruyla başlar.</span>',
+        about_lead: "Süslü vaatler yerine gerçek ihtiyaca cevap veren, hızlı test edilen ve çalışan dijital çözümler üretiyoruz.",
+        about_card_title: "Bağımsız zihin.<br>Sistem odaklı üretim.",
+        about_p1: "HNFAK; yapay zeka destekli araçlar, web platformları, kurumsal dijital arayüzler ve etkileşimli yazılımlar geliştiren bağımsız bir teknoloji markasıdır.",
+        about_p2: "Her proje; fikri analiz etme, hızlı prototipleme, test etme ve sahada kullanılabilir hale getirme disipliniyle inşa edilir.",
+        about_p3: "Odak noktamız teori değil, doğrudan çalışan ve değer üreten sistemlerdir.",
+        focus_eyebrow: "02 / ÇALIŞMA ALANLARI",
+        focus_title: 'Tek vizyon.<br><span class="gradient-text">Dört ana katman.</span>',
+        focus_lead: "Birbirini besleyen yazılım ve yapay zeka disiplinleriyle modüler bir ekosistem kuruyoruz.",
+        f1_t: "Yapay Zeka Sistemleri",
+        f1_d: "Kod üretimi, içerik otomasyonu ve günlük iş akışlarını hızlandıran pratik yapay zeka arayüzleri.",
+        f2_t: "Web & Yazılım Geliştirme",
+        f2_d: "İşletmeler ve markalar için yüksek performanslı, karanlık mod odaklı modern web platformları.",
+        f3_t: "Oyun & Etkileşim",
+        f3_d: "Tarayıcı tabanlı mekanikler, simülasyon fikirleri ve etkileşimli dijital prototipler.",
+        f4_t: "Dijital Araçlar & Otomasyon",
+        f4_d: "Dosya işleme, arşivleme, veri düzenleme ve tekrarlayan görevleri sıfırlayan özel araçlar.",
+        proj_eyebrow: "03 / PROJE EKOSİSTEMİ",
+        proj_title: 'Geliştirilen modüller ve <span class="gradient-text">sistemler.</span>',
+        proj_lead: "Kategoriye göre filtreleyebilir veya her modülün teknik kapsamını inceleyebilirsiniz.",
+        flt_all: "TÜMÜ",
+        flt_tools: "ARAÇLAR",
+        flt_games: "OYUN",
+        inspect: "DETAYI GÖR ↗",
+        p1_desc: "Çoklu yapay zeka API entegrasyonu ile anlık kod üretimi, canlı önizleme ve istem mühendisliği sunan tarayıcı tabanlı üretim ortamı.",
+        p2_desc: "Yerel ve uluslararası işletmeler için hızlı açılan, mobil uyumlu, SEO destekli özel web arayüzleri.",
+        p3_desc: "Toplu belge dönüştürme, arşivleme ve bulut tabanlı dosya erişimi için geliştirilen otomasyon araçları.",
+        p4_desc: "Tarayıcı tabanlı bulmaca mekanikleri, simülasyon deneyleri ve etkileşimli mini oyun prototipleri.",
+        p5_desc: "Karanlık tema ve özel ses görselleştirici bileşenleriyle tasarlanmış web medya arayüzleri.",
+        prin_eyebrow: "04 / ÇALIŞMA İLKELERİ",
+        prin_title: 'Disiplin üzerine <span class="gradient-text">kurulu yapı.</span>',
+        prin_lead: "Her projede net iletişim, ölçülebilir ilerleme ve sürdürülebilir kod kalitesi esastır.",
+        pr1_t: "Önce Net Problem",
+        pr1_d: "Gereksiz karmaşıklıktan kaçınır, doğrudan çözüme odaklanan yalın sistemler kurarız.",
+        pr2_t: "Hızlı Prototip, Gerçek Test",
+        pr2_d: "Fikirleri kağıt üzerinde bekletmek yerine kısa sürede çalışan sürüme dönüştürürüz.",
+        pr3_t: "Şeffaf İlerleme",
+        pr3_d: "Sürecin her aşamasında gerçek durumu paylaşır, abartı yerine somut çıktı sunarız.",
+        cnt_eyebrow: "05 / DOĞRUDAN İLETİŞİM",
+        cnt_title: 'Birlikte yeni bir <span class="gradient-text">sistem kuralım.</span>',
+        cnt_desc: "Web sitesi, özel yazılım aracı, otomasyon veya iş birliği talepleriniz için e-posta veya Instagram üzerinden doğrudan ulaşabilirsiniz.",
+        copy_btn: "KOPYALA",
+        copied_msg: "Kopyalandı: hnfak38@gmail.com",
+        mail_btn: "E-POSTA GÖNDER ↗",
+        ig_btn: "INSTAGRAM'DAN YAZ ↗",
+        lbl_name: "AD SOYAD / MARKA",
+        lbl_email: "E-POSTA ADRESİNİZ",
+        lbl_type: "PROJE TÜRÜ",
+        lbl_msg: "PROJE DETAYI",
+        form_submit: "TALEBİ E-POSTA İLE OLUŞTUR ↗",
+        form_ready: "E-posta istemciniz mesaj taslağı ile açılıyor..."
+      },
+      en: {
+        nav_about: "ABOUT",
+        nav_focus: "TECHNOLOGY",
+        nav_projects: "PROJECTS",
+        nav_contact: "CONTACT",
+        nav_cta: "GET IN TOUCH ↗",
+        hero_eyebrow: "INDEPENDENT TECHNOLOGY BRAND",
+        hero_l1: "THINK.",
+        hero_l2: "BUILD.",
+        hero_l3: "EVOLVE.",
+        hero_copy: "HNFAK is an independent technology brand building AI workflows, modern web platforms, automation utilities and original digital experiences.",
+        hero_btn1: "EXPLORE PROJECTS ↗",
+        hero_status: "ACTIVE BUILD CYCLE",
+        hero_submeta: "IDEAS INTO WORKING SYSTEMS",
+        m1: "Core Technology Tracks",
+        m2: "Independent Engineering",
+        m3: "Hybrid Product Stack",
+        m4: "Direct Contact Channel",
+        about_eyebrow: "01 / THE BRAND",
+        about_title: 'Technology starts with <span class="gradient-text">the right question.</span>',
+        about_lead: "Instead of empty promises, we build fast-tested, practical digital solutions that solve real needs.",
+        about_card_title: "Independent mindset.<br>System-driven execution.",
+        about_p1: "HNFAK builds AI-assisted utilities, web platforms, business interfaces and interactive software products.",
+        about_p2: "Every project follows a disciplined cycle: problem analysis, rapid prototyping, real-world testing and deployment.",
+        about_p3: "Our focus is not theory, but functional software that creates measurable value.",
+        focus_eyebrow: "02 / CAPABILITIES",
+        focus_title: 'One vision.<br><span class="gradient-text">Four core layers.</span>',
+        focus_lead: "Connected software and AI disciplines working together inside a modular digital ecosystem.",
+        f1_t: "Artificial Intelligence",
+        f1_d: "Practical AI interfaces for code generation, content workflows and daily task acceleration.",
+        f2_t: "Web & Software Engineering",
+        f2_d: "High-performance, dark-mode-first modern web applications tailored for brands and businesses.",
+        f3_t: "Games & Interactive",
+        f3_d: "Browser-based gameplay mechanics, simulation concepts and interactive digital prototypes.",
+        f4_t: "Digital Tools & Automation",
+        f4_d: "Custom utilities for batch document conversion, archiving and eliminating repetitive workflows.",
+        proj_eyebrow: "03 / ECOSYSTEM",
+        proj_title: 'Built modules and <span class="gradient-text">systems.</span>',
+        proj_lead: "Filter by track or inspect the technical scope of each module.",
+        flt_all: "ALL",
+        flt_tools: "TOOLS",
+        flt_games: "GAMES",
+        inspect: "INSPECT ↗",
+        p1_desc: "Browser-based workspace combining multi-model AI API integration, instant code generation and live rendering.",
+        p2_desc: "Fast-loading, mobile-first and SEO-ready custom websites built for local and international businesses.",
+        p3_desc: "Automation utilities built for batch document conversion, digital archiving and cloud file workflows.",
+        p4_desc: "Browser puzzle mechanics, simulation experiments and compact interactive game prototypes.",
+        p5_desc: "Dark-themed web media interfaces featuring custom audio visualizers and streamlined playback controls.",
+        prin_eyebrow: "04 / PRINCIPLES",
+        prin_title: 'Built on <span class="gradient-text">discipline.</span>',
+        prin_lead: "Clear communication, measurable progress and maintainable code define every build.",
+        pr1_t: "Clear Problem First",
+        pr1_d: "We avoid unnecessary bloat and engineer lean systems aimed directly at the core problem.",
+        pr2_t: "Rapid Prototype, Real Test",
+        pr2_d: "Instead of leaving ideas on paper, we ship working iterations early and refine through testing.",
+        pr3_t: "Transparent Progress",
+        pr3_d: "We communicate real status at every stage and let working output speak over claims.",
+        cnt_eyebrow: "05 / DIRECT CHANNEL",
+        cnt_title: 'Let’s build your next <span class="gradient-text">system.</span>',
+        cnt_desc: "Reach out directly via email or Instagram for websites, custom automation tools or collaborations.",
+        copy_btn: "COPY",
+        copied_msg: "Copied: hnfak38@gmail.com",
+        mail_btn: "SEND EMAIL ↗",
+        ig_btn: "MESSAGE ON INSTAGRAM ↗",
+        lbl_name: "NAME / BRAND",
+        lbl_email: "YOUR EMAIL",
+        lbl_type: "PROJECT TYPE",
+        lbl_msg: "PROJECT DETAILS",
+        form_submit: "OPEN IN EMAIL CLIENT ↗",
+        form_ready: "Opening your email client with the prepared brief..."
+      }
+    };
+
+    const projectDetails = {
+      "hnfak-ai": {
+        stage: "AI / ACTIVE SYSTEM",
+        title: "HNFAK AI System",
+        tr: {
+          desc: "Tek dosya mimarisinde çalışan, istem şablonları ve canlı HTML/JS önizleme motoru içeren yapay zeka geliştirme arayüzü.",
+          features: [
+            "Çoklu model API desteği ile hızlı kod ve metin üretimi",
+            "Canlı önizleme ve tek tıkla kopyalama / dışa aktarma",
+            "Karanlık mod ve düşük gecikmeli tarayıcı arayüzü"
+          ]
+        },
+        en: {
+          desc: "Single-file AI workspace featuring structured prompt templates and live HTML/JS rendering.",
+          features: [
+            "Multi-model API integration for rapid code and text generation",
+            "Live preview pane with instant copy and export actions",
+            "OLED-friendly dark interface with zero external framework overhead"
+          ]
+        }
+      },
+      "hnfak-web": {
+        stage: "WEB / PRODUCTION",
+        title: "HNFAK Web Studio",
+        tr: {
+          desc: "Kurumsal firmalar, esnaf ve dijital girişimler için dönüşüm odaklı, yüksek hızlı web çözümleri.",
+          features: [
+            "Mobil öncelikli duyarlı (responsive) tasarım ve hızlı açılış",
+            "Temel SEO, Schema.org yapılandırılmış veri ve Open Graph kurulumu",
+            "WhatsApp, telefon ve e-posta dönüşüm kanalları entegrasyonu"
+          ]
+        },
+        en: {
+          desc: "Conversion-focused, fast-loading web interfaces tailored for local businesses and digital brands.",
+          features: [
+            "Mobile-first responsive layouts with clean typography",
+            "Technical SEO, Schema.org structured data and Open Graph setup",
+            "Direct WhatsApp, phone and email conversion flows"
+          ]
+        }
+      },
+      "hnfak-scan": {
+        stage: "TOOLS / DEPLOYED",
+        title: "HNFAK Scan & Cloud",
+        tr: {
+          desc: "Büyük boyutlu tarama dosyalarını işlemek ve bulut arşivine aktarmak için geliştirilen verimlilik araçları.",
+          features: [
+            "Toplu TIFF / görsel dosyalarını tek sayfa PDF formatına dönüştürme",
+            "Otomatik klasörleme ve arşiv düzenleme akışı",
+            "Web tabanlı bulut depolama arayüzü desteği"
+          ]
+        },
+        en: {
+          desc: "Productivity utilities built to process large-format document scans and streamline cloud archiving.",
+          features: [
+            "Batch conversion of large TIFF scans into single-page PDFs",
+            "Automated folder structuring and naming workflows",
+            "Web-based cloud storage interface integration"
+          ]
+        }
+      },
+      "hnfak-games": {
+        stage: "GAMES / PROTOTYPE",
+        title: "HNFAK Games Lab",
+        tr: {
+          desc: "Ek kurulum gerektirmeden tarayıcıda çalışan hafif oyun mekanikleri ve etkileşim deneyleri.",
+          features: [
+            "HTML5 Canvas tabanlı akıcı 60 FPS oyun döngüsü",
+            "Dokunmatik ve klavye uyumlu kontrol yapısı",
+            "Hızlı seviye ve mekanik test altyapısı"
+          ]
+        },
+        en: {
+          desc: "Lightweight browser game mechanics and interactive prototypes requiring zero installation.",
+          features: [
+            "Smooth 60 FPS HTML5 Canvas rendering loop",
+            "Touch and keyboard responsive controls",
+            "Modular mechanics sandbox for rapid iteration"
+          ]
+        }
+      },
+      "hnfak-media": {
+        stage: "MEDIA / EXPERIMENTAL",
+        title: "HNFAK Media & Portal",
+        tr: {
+          desc: "Karanlık arayüz estetiği ve Web Audio API görselleştiricileriyle oluşturulan dijital medya deneyimleri.",
+          features: [
+            "Gerçek zamanlı frekans görselleştirici bileşenleri",
+            "Düşük kaynak tüketimli tek sayfa arayüz mimarisi",
+            "Özelleştirilebilir tema ve oynatma kontrolleri"
+          ]
+        },
+        en: {
+          desc: "Digital media portals built around dark UI aesthetics and real-time Web Audio API visualizers.",
+          features: [
+            "Real-time audio frequency visualizer components",
+            "Lightweight single-page interface architecture",
+            "Customizable dark theme and playback controls"
+          ]
+        }
+      }
+    };
+
+    let currentLang = localStorage.getItem("hnfak_lang") || "tr";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("hnfak_lang", lang);
+      document.documentElement.lang = lang;
+
+      const dict = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.getElementById("langToggle").textContent = lang === "tr" ? "EN" : "TR";
+    }
+
+    const langToggle = document.getElementById("langToggle");
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "tr" ? "en" : "tr");
+    });
+
+    // Mobile Menu
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
     menuToggle.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
+
     navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
-    document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Copy Email
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    copyEmailBtn.addEventListener("click", async () => {
+      const originalText = i18n[currentLang].copy_btn;
+      try {
+        await navigator.clipboard.writeText(EMAIL_ADDRESS);
+        copyEmailBtn.textContent = currentLang === "tr" ? "KOPYALANDI ✓" : "COPIED ✓";
+      } catch {
+        copyEmailBtn.textContent = EMAIL_ADDRESS;
+      }
+      setTimeout(() => {
+        copyEmailBtn.textContent = originalText;
+      }, 2200);
+    });
+
+    // Project Filters
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const selected = btn.dataset.filter;
+        projectCards.forEach(card => {
+          const visible = selected === "all" || card.dataset.category === selected;
+          card.classList.toggle("hidden-card", !visible);
+        });
+      });
+    });
+
+    // Project Modal
+    const modal = document.getElementById("projectModal");
+    const modalStage = document.getElementById("modalStage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalFeatures = document.getElementById("modalFeatures");
+    const modalMailLink = document.getElementById("modalMailLink");
+
+    document.querySelectorAll(".inspect-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".project-card");
+        const id = card.dataset.id;
+        const data = projectDetails[id];
+        if (!data) return;
+
+        const localized = data[currentLang];
+        modalStage.textContent = data.stage;
+        modalTitle.textContent = data.title;
+        modalDesc.textContent = localized.desc;
+        modalFeatures.innerHTML = localized.features.map(item => `<li>${item}</li>`).join("");
+        modalMailLink.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(data.title + " Hakkında")}`;
+        modalMailLink.textContent = currentLang === "tr" ? "BU MODÜL İÇİN İLETİŞİME GEÇ ↗" : "INQUIRE ABOUT THIS MODULE ↗";
+        modal.showModal();
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.close());
+    document.getElementById("modalCloseSecondary").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    // Contact Form -> Mailto Builder
+    const projectForm = document.getElementById("projectForm");
+    const formStatus = document.getElementById("formStatus");
+    projectForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const type = document.getElementById("projectType").value;
+      const msg = document.getElementById("projectMsg").value.trim();
+
+      const subject = `[HNFAK] ${type} - ${name}`;
+      const body = `Gönderen: ${name}\nE-posta: ${email}\nProje Türü: ${type}\n\nDetaylar:\n${msg}`;
+
+      formStatus.textContent = i18n[currentLang].form_ready;
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -413,7 +1869,12 @@
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Footer Year & Initial Lang
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
