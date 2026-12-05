@@ -2,240 +2,418 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Discover HNFAK, an independent creative and technology brand exploring digital content, game development, software and original ideas.">
-  <meta name="theme-color" content="#08090b">
-  <meta name="robots" content="index, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="HNFAK is an independent technology brand exploring artificial intelligence, software development, interactive experiences and digital products.">
+  <meta name="keywords" content="HNFAK, HNFAK Technology, artificial intelligence, software development, digital products, games">
   <meta name="author" content="HNFAK">
-  <link rel="canonical" href="https://ghost432134ww-cmyk.github.io/ResmiWepSites/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="HNFAK | Independent Creative & Technology Brand">
-  <meta property="og:description" content="Digital media, games, software and ideas — built with curiosity and creativity.">
+  <meta property="og:title" content="HNFAK — Technology Beyond Limits">
+  <meta property="og:description" content="Independent technology. Original ideas. Digital experiences.">
   <meta property="og:url" content="https://ghost432134ww-cmyk.github.io/ResmiWepSites/">
-  <meta property="og:site_name" content="HNFAK">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="HNFAK | Official Website">
-  <meta name="twitter:description" content="An independent creative and technology brand.">
-  <title>HNFAK | Official Website — Creative & Technology</title>
+  <meta name="twitter:card" content="summary_large_image">
+  <title>HNFAK — Technology Beyond Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b12;
+      --bg-soft: #0d121d;
+      --panel: rgba(17, 25, 40, .72);
+      --panel-solid: #111928;
+      --text: #f4f7fb;
+      --muted: #9aa8bd;
+      --line: rgba(174, 197, 230, .14);
+      --blue: #6ee7ff;
+      --blue-2: #5796ff;
+      --violet: #a78bfa;
+      --green: #8df5c2;
+      --radius: 22px;
+      --max: 1180px;
+      --shadow: 0 24px 90px rgba(0,0,0,.34);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 75% 4%, rgba(65,117,255,.16), transparent 32%),
+        radial-gradient(ellipse at 8% 36%, rgba(49,211,238,.08), transparent 27%),
+        var(--bg);
+      font-family: "Manrope", sans-serif; line-height: 1.65; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .17;
+      background-image: linear-gradient(rgba(160,190,230,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(160,190,230,.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 11px; font-weight: 500; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    .muted { color: var(--muted); }
+    .gradient-text { color: transparent; background: linear-gradient(100deg, #fff 5%, var(--blue) 48%, #9b9dff 100%); -webkit-background-clip: text; background-clip: text; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgba(174,197,230,.1);
+      background: rgba(8,11,18,.78); backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .1em; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid rgba(110,231,255,.45);
+      border-radius: 11px; color: var(--blue); font-size: 13px; box-shadow: inset 0 0 20px rgba(110,231,255,.08), 0 0 24px rgba(110,231,255,.08);
+    }
+    .brand-name { font-size: 15px; }
+    .brand-name span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: #b8c3d4; font-size: 12px; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px;
+      padding: 12px 19px; font-size: 12px; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .nav-cta, .button-primary { color: #061019; background: linear-gradient(110deg, var(--blue), #9db5ff); box-shadow: 0 8px 30px rgba(87,150,255,.18); }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(87,150,255,.24); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 12px; padding: 9px 12px; cursor: pointer; }
+    .hero { min-height: 720px; display: grid; align-items: center; position: relative; padding: 105px 0 95px; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 54px; }
+    .hero h1 { margin: 23px 0 22px; font-size: clamp(58px, 8.4vw, 112px); line-height: .94; letter-spacing: -.085em; font-weight: 800; }
+    .hero h1 .line-two { display: block; }
+    .hero-copy { max-width: 570px; color: #aab7c9; font-size: 16px; line-height: 1.9; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .button-secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--text); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 48px; color: #7f8da3; font-size: 10px; }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .visual-wrap { position: relative; min-height: 440px; display: grid; place-items: center; }
+    .orbit {
+      position: absolute; width: min(100%, 440px); aspect-ratio: 1; border: 1px solid rgba(110,231,255,.16);
+      border-radius: 50%; transform: rotate(-24deg);
+    }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 11%; border: 1px dashed rgba(167,139,250,.22); border-radius: 50%; }
+    .orbit::after { inset: 23%; border-style: solid; border-color: rgba(110,231,255,.12); }
+    .core {
+      width: 225px; aspect-ratio: 1; display: grid; place-items: center; position: relative; z-index: 2;
+      border-radius: 42px; transform: rotate(-8deg); border: 1px solid rgba(110,231,255,.42);
+      background: radial-gradient(circle at 30% 20%, rgba(110,231,255,.25), transparent 40%), linear-gradient(145deg, #182b43, #0a111e 70%);
+      box-shadow: 0 0 90px rgba(87,150,255,.22), inset 0 0 50px rgba(110,231,255,.08);
+    }
+    .core strong { transform: rotate(8deg); font-size: 58px; letter-spacing: -.1em; }
+    .core strong span { color: var(--blue); }
+    .orbit-node { position: absolute; z-index: 3; width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; color: var(--blue); background: #111d2d; border: 1px solid rgba(110,231,255,.25); box-shadow: var(--shadow); font-size: 19px; }
+    .node-one { top: 9%; right: 15%; } .node-two { bottom: 13%; right: 8%; color: var(--violet); } .node-three { bottom: 18%; left: 8%; color: var(--green); }
+    .floating-label { position: absolute; z-index: 4; padding: 10px 13px; border-radius: 12px; background: rgba(13,20,33,.88); border: 1px solid var(--line); color: #b9c7da; font: 10px "DM Mono", monospace; letter-spacing: .08em; }
+    .label-one { top: 17%; left: 0; } .label-two { bottom: 9%; right: 0; }
+    .scroll-cue { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #66758c; font: 9px "DM Mono", monospace; letter-spacing: .2em; }
+    .section { padding: 110px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 42px; }
+    .section-head h2 { max-width: 670px; margin: 13px 0 0; font-size: clamp(36px, 5vw, 60px); line-height: 1.05; letter-spacing: -.065em; }
+    .section-head p { max-width: 350px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .about-panel {
+      display: grid; grid-template-columns: .75fr 1.25fr; gap: 50px; padding: 48px; border-radius: var(--radius);
+      background: linear-gradient(130deg, rgba(25,43,67,.76), rgba(13,19,31,.78)); border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .about-index { color: var(--blue); font: 12px "DM Mono", monospace; }
+    .about-panel h3 { margin: 12px 0; font-size: 30px; line-height: 1.15; letter-spacing: -.05em; }
+    .about-text { color: #aab7c9; font-size: 14px; line-height: 2; }
+    .about-text p { margin: 0 0 14px; }
+    .focus-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .focus-card {
+      min-height: 235px; position: relative; overflow: hidden; padding: 28px; border: 1px solid var(--line);
+      border-radius: 19px; background: linear-gradient(145deg, rgba(19,29,45,.88), rgba(12,17,28,.88)); transition: transform .25s, border-color .25s;
+    }
+    .focus-card:hover { transform: translateY(-5px); border-color: rgba(110,231,255,.4); }
+    .card-number { color: #71819a; font: 10px "DM Mono", monospace; }
+    .card-icon { width: 46px; height: 46px; margin: 25px 0 17px; display: grid; place-items: center; border-radius: 14px; color: var(--blue); background: rgba(110,231,255,.08); border: 1px solid rgba(110,231,255,.16); font-size: 20px; }
+    .focus-card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.03em; }
+    .focus-card p { max-width: 430px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .card-arrow { position: absolute; top: 27px; right: 27px; color: #73829a; }
+    .projects { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .project-feature {
+      min-height: 390px; padding: 34px; border-radius: var(--radius); position: relative; overflow: hidden;
+      border: 1px solid rgba(110,231,255,.22); background:
+      radial-gradient(circle at 80% 20%, rgba(87,150,255,.25), transparent 35%),
+      linear-gradient(140deg, #14253b, #0d1421 72%);
+    }
+    .project-feature::after { content: "AI"; position: absolute; right: -12px; bottom: -92px; color: rgba(110,231,255,.055); font-size: 290px; font-weight: 800; letter-spacing: -.12em; }
+    .project-tag { display: inline-flex; border: 1px solid rgba(110,231,255,.24); border-radius: 99px; padding: 7px 11px; color: var(--blue); font: 9px "DM Mono", monospace; letter-spacing: .1em; }
+    .project-feature h3 { max-width: 420px; margin: 75px 0 13px; font-size: 42px; line-height: 1; letter-spacing: -.07em; position: relative; z-index: 1; }
+    .project-feature p { max-width: 440px; color: #aab7c9; font-size: 13px; line-height: 1.9; position: relative; z-index: 1; }
+    .project-stack { display: grid; gap: 16px; }
+    .project-small { padding: 27px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); }
+    .project-small h3 { margin: 14px 0 7px; font-size: 20px; }
+    .project-small p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .project-status { color: var(--green); font: 9px "DM Mono", monospace; letter-spacing: .1em; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
+    .principle { padding: 30px 28px 30px 0; }
+    .principle + .principle { padding-left: 28px; border-left: 1px solid var(--line); }
+    .principle strong { display: block; margin-bottom: 9px; font-size: 16px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+    .contact-box {
+      position: relative; overflow: hidden; padding: 65px; border-radius: 26px; border: 1px solid rgba(110,231,255,.22);
+      background: radial-gradient(ellipse at 90% 0%, rgba(87,150,255,.22), transparent 42%), linear-gradient(125deg, #14243a, #0d1420);
+    }
+    .contact-box h2 { max-width: 700px; margin: 15px 0; font-size: clamp(38px, 6vw, 68px); line-height: 1; letter-spacing: -.07em; }
+    .contact-box p { max-width: 530px; color: #aab7c9; font-size: 14px; line-height: 1.9; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    footer { padding: 35px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-copy { color: #718099; font: 9px "DM Mono", monospace; letter-spacing: .1em; }
+    .footer-links { display: flex; gap: 20px; color: #9aa8bd; font-size: 11px; }
+    .footer-links a:hover { color: var(--blue); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 850px) {
+      .hero { min-height: auto; padding: 85px 0 100px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .visual-wrap { min-height: 370px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 18px; }
+      .about-panel { grid-template-columns: 1fr; gap: 20px; padding: 32px; }
+      .projects { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: 1fr; }
+      .principle, .principle + .principle { padding: 23px 0; border-left: 0; }
+      .principle + .principle { border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 34px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-cta { display: none; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 22px; background: #0b111c; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 19px; }
+      .nav-links.open { display: flex; }
+      .hero { padding-top: 70px; }
+      .hero h1 { font-size: clamp(55px, 17vw, 82px); }
+      .hero-copy { font-size: 14px; }
+      .hero-meta { gap: 13px; margin-top: 34px; }
+      .visual-wrap { min-height: 315px; }
+      .orbit { width: 300px; }
+      .core { width: 155px; border-radius: 30px; }
+      .core strong { font-size: 42px; }
+      .orbit-node { width: 43px; height: 43px; border-radius: 13px; }
+      .floating-label { font-size: 8px; }
+      .section { padding: 78px 0; }
+      .focus-grid { grid-template-columns: 1fr; }
+      .focus-card { min-height: 210px; }
+      .project-feature { min-height: 350px; padding: 26px; }
+      .project-feature h3 { margin-top: 65px; font-size: 36px; }
+      .contact-box { padding: 36px 25px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "HNFAK",
     "url": "https://ghost432134ww-cmyk.github.io/ResmiWepSites/",
-    "description": "An independent creative and technology brand exploring digital media, game development, software and original ideas.",
+    "description": "An independent technology brand exploring artificial intelligence, software development, interactive experiences and digital products.",
     "sameAs": [
-      "https://www.instagram.com/hnfak38/",
-      "https://www.instagram.com/hnfak.world/"
+      "https://www.instagram.com/hnfak38/"
+    ],
+    "knowsAbout": [
+      "Artificial intelligence",
+      "Software development",
+      "Web technologies",
+      "Digital products",
+      "Interactive entertainment"
     ]
   }
   </script>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #08090b;
-      --surface: #101216;
-      --surface-2: #15181e;
-      --gold: #d7b36d;
-      --gold-bright: #f0d9a5;
-      --text: #f4f1e9;
-      --muted: #a6a7ad;
-      --line: rgba(215,179,109,.2);
-      --max: 1160px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65; -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 4px; }
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .skip-link { position: absolute; left: -9999px; top: 10px; z-index: 20; background: var(--gold); color: #111; padding: 10px 14px; }
-    .skip-link:focus { left: 12px; }
-    .site-header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(8,9,11,.88); backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255,255,255,.07);
-    }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { font-size: 23px; font-weight: 900; letter-spacing: .19em; }
-    .brand span { color: var(--gold); }
-    .nav-links { display: flex; align-items: center; gap: clamp(18px,3vw,34px); color: #c8c6c0; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a:hover { color: var(--gold-bright); }
-    .hero {
-      min-height: 690px; display: flex; align-items: center; position: relative; overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      background: radial-gradient(ellipse at 78% 43%, rgba(215,179,109,.13), transparent 36%),
-                  radial-gradient(ellipse at 10% 100%, rgba(64,77,103,.12), transparent 42%);
-    }
-    .hero::after {
-      content: "H"; position: absolute; right: 3%; top: 50%; transform: translateY(-54%);
-      font-size: clamp(260px, 45vw, 600px); line-height: 1; font-weight: 950;
-      letter-spacing: -.1em; color: rgba(255,255,255,.018); pointer-events: none;
-    }
-    .hero-content { position: relative; z-index: 1; padding: 100px 0 86px; max-width: 790px; }
-    .eyebrow { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
-    h1 { margin: 22px 0 26px; font-size: clamp(62px, 11vw, 128px); line-height: .88; letter-spacing: -.085em; font-weight: 950; }
-    h1 span { color: var(--gold); }
-    .lead { max-width: 660px; color: #c4c3c0; font-size: clamp(17px, 2vw, 21px); line-height: 1.7; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .button {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
-      padding: 0 20px; border: 1px solid var(--line); border-radius: 2px;
-      font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-    }
-    .button:hover { transform: translateY(-2px); border-color: var(--gold); }
-    .button.primary { color: #17130b; background: var(--gold); border-color: var(--gold); }
-    .button.primary:hover { background: var(--gold-bright); }
-    .hero-meta { margin-top: 64px; color: #777b82; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; }
-    section.content-section { padding: 104px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px,7vw,90px); align-items: start; }
-    h2 { margin: 12px 0 0; font-size: clamp(38px, 5.5vw, 64px); line-height: .99; letter-spacing: -.065em; }
-    .statement { color: var(--text) !important; font-size: clamp(22px, 2.8vw, 34px) !important; line-height: 1.25 !important; letter-spacing: -.035em; }
-    .body-copy { color: var(--muted); font-size: 15px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 44px; }
-    .section-copy { max-width: 420px; margin: 0; color: var(--muted); font-size: 14px; }
-    .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-    .card {
-      min-height: 220px; padding: 30px; position: relative; overflow: hidden;
-      background: linear-gradient(145deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--line); transition: border-color .2s ease, transform .2s ease;
-    }
-    .card:hover { transform: translateY(-3px); border-color: rgba(215,179,109,.55); }
-    .card-number { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .18em; }
-    .card h3 { margin: 30px 0 8px; font-size: 25px; letter-spacing: -.035em; }
-    .card p { max-width: 460px; margin: 0; color: var(--muted); font-size: 14px; }
-    .contact-section { background: radial-gradient(ellipse at 80% 10%, rgba(215,179,109,.1), transparent 42%), #0c0e11; }
-    .social-links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px; }
-    .social-links a { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--gold-bright); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-    .social-links a:hover { color: white; border-color: var(--gold); }
-    footer { padding: 27px 0; color: #777b82; font-size: 10px; letter-spacing: .1em; }
-    .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-    @media (max-width: 720px) {
-      .wrap { width: min(var(--max), calc(100% - 36px)); }
-      .nav { min-height: 68px; }
-      .nav-links { gap: 14px; font-size: 9px; }
-      .hero { min-height: 620px; }
-      .hero-content { padding: 88px 0 70px; }
-      .hero-meta { margin-top: 48px; line-height: 2; }
-      section.content-section { padding: 76px 0; }
-      .about-grid, .cards { grid-template-columns: 1fr; }
-      .section-heading { display: block; }
-      .section-copy { margin-top: 20px; }
-      .card { min-height: 195px; }
-    }
-    @media (max-width: 420px) {
-      .brand { font-size: 20px; }
-      .nav-links { gap: 10px; letter-spacing: .08em; }
-      .nav-links a:nth-child(2) { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <div class="wrap">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="HNFAK home">HNFAK<span>.</span></a>
-      <div class="nav-links">
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="HNFAK home">
+        <span class="brand-mark">H</span><span class="brand-name">HNFAK<span>.</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#about">ABOUT</a>
-        <a href="#fields">WHAT WE DO</a>
+        <a href="#focus">TECHNOLOGY</a>
+        <a href="#projects">PROJECTS</a>
         <a href="#contact">CONTACT</a>
-      </div>
-    </nav>
-  </div>
-</header>
+      </nav>
+      <a class="nav-cta" href="#projects">EXPLORE HNFAK <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
 
-<main id="main">
-  <div class="wrap" id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <div class="eyebrow">Independent creative &amp; technology brand</div>
-        <h1 id="hero-title">MAKE IT<br><span>MATTER.</span></h1>
-        <p class="lead">Exploring ideas across digital media, games, software and technology. Built with curiosity. Driven by creativity.</p>
-        <div class="actions">
-          <a class="button primary" href="#fields">Explore HNFAK</a>
-          <a class="button" href="https://www.instagram.com/hnfak.world/" target="_blank" rel="noopener noreferrer">HNFAK WORLD ↗</a>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow mono">INDEPENDENT TECHNOLOGY BRAND</span>
+          <h1><span class="gradient-text">THINK.</span><span class="line-two">BUILD.</span><span class="line-two gradient-text">EVOLVE.</span></h1>
+          <p class="hero-copy">HNFAK explores the next possibilities of technology through artificial intelligence, software development and original digital experiences. Independent thinking. Practical creation. Forward momentum.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#focus">DISCOVER OUR FOCUS <span>↗</span></a>
+            <a class="button button-secondary" href="#about">ABOUT HNFAK</a>
+          </div>
+          <div class="hero-meta mono">
+            <span><i class="status-dot"></i> BUILT INDEPENDENTLY</span>
+            <span>IDEAS INTO DIGITAL REALITY</span>
+          </div>
         </div>
-        <div class="hero-meta">Independent thinking&nbsp; · &nbsp;Digital creation&nbsp; · &nbsp;Worldwide ambition</div>
+        <div class="visual-wrap" aria-label="Abstract HNFAK technology visual">
+          <div class="orbit"></div>
+          <div class="core"><strong>HN<span>F</span>AK</strong></div>
+          <div class="orbit-node node-one">⌘</div>
+          <div class="orbit-node node-two">✳</div>
+          <div class="orbit-node node-three">⌁</div>
+          <div class="floating-label label-one">SYSTEM / 001</div>
+          <div class="floating-label label-two">IDEAS IN MOTION</div>
+        </div>
+      </div>
+      <div class="scroll-cue mono">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow mono">01 / THE BRAND</span><h2>Technology starts<br>with <span class="gradient-text">a question.</span></h2></div>
+          <p>We believe useful technology begins with curiosity, grows through experimentation and earns its place by solving real problems.</p>
+        </div>
+        <div class="about-panel reveal">
+          <div>
+            <span class="about-index">HNFAK / 2026</span>
+            <h3>An independent mindset.<br>A digital-first vision.</h3>
+          </div>
+          <div class="about-text">
+            <p>HNFAK is an independent technology brand focused on exploring and developing digital products, software concepts and interactive experiences.</p>
+            <p>Our work brings together artificial intelligence, web technologies, creative experimentation and game development. Each project is an opportunity to test an idea, learn through building and create something with a clear purpose.</p>
+            <p class="muted">We are building step by step. The focus is not on promises, but on ideas turned into real work.</p>
+          </div>
+        </div>
       </div>
     </section>
-  </div>
 
-  <section class="content-section" id="about" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div>
-        <div class="eyebrow">01 / About HNFAK</div>
-        <h2 id="about-title">A name for<br>what comes next.</h2>
+    <section class="section" id="focus">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow mono">02 / WHAT WE EXPLORE</span><h2>One vision.<br><span class="gradient-text">Multiple frontiers.</span></h2></div>
+          <p>HNFAK works across connected fields of technology. Each discipline contributes to a wider digital ecosystem.</p>
+        </div>
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <span class="card-number">01 / INTELLIGENCE</span><span class="card-arrow">↗</span>
+            <div class="card-icon">✳</div><h3>Artificial Intelligence</h3>
+            <p>Exploring AI-powered tools, creative workflows and accessible intelligent experiences.</p>
+          </article>
+          <article class="focus-card reveal">
+            <span class="card-number">02 / ENGINEERING</span><span class="card-arrow">↗</span>
+            <div class="card-icon">⌘</div><h3>Software Development</h3>
+            <p>Web applications, digital platforms and practical software concepts built around real needs.</p>
+          </article>
+          <article class="focus-card reveal">
+            <span class="card-number">03 / INTERACTIVE</span><span class="card-arrow">↗</span>
+            <div class="card-icon">◈</div><h3>Games & Experiences</h3>
+            <p>Interactive worlds, gameplay concepts and experiments that connect technology with imagination.</p>
+          </article>
+          <article class="focus-card reveal">
+            <span class="card-number">04 / DIGITAL</span><span class="card-arrow">↗</span>
+            <div class="card-icon">⌁</div><h3>Digital Innovation</h3>
+            <p>New formats, creative technology and digital products with room to evolve.</p>
+          </article>
+        </div>
       </div>
-      <div>
-        <p class="statement">HNFAK is an independent brand focused on creating and building across the digital world.</p>
-        <p class="body-copy">From short-form entertainment to game concepts and software projects, HNFAK is a space for experimentation, original ideas and future-facing work.</p>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow mono">03 / SELECTED DIRECTIONS</span><h2>Ideas are only<br>the <span class="gradient-text">beginning.</span></h2></div>
+          <p>A look at the areas and concepts shaping the HNFAK ecosystem. Development status is stated transparently.</p>
+        </div>
+        <div class="projects">
+          <article class="project-feature reveal">
+            <span class="project-tag">AI / EXPERIMENTAL DEVELOPMENT</span>
+            <h3>HNFAK AI</h3>
+            <p>An exploration into AI-assisted creative and digital workflows. The goal is to make powerful tools easier to approach and useful in everyday creation.</p>
+          </article>
+          <div class="project-stack">
+            <article class="project-small reveal">
+              <span class="project-status">● GAME DEVELOPMENT / CONCEPT</span>
+              <h3>HNFAK Games</h3>
+              <p>Original game ideas and interactive prototypes, from short browser experiences to larger game worlds.</p>
+            </article>
+            <article class="project-small reveal">
+              <span class="project-status">● DIGITAL PRODUCTS / EXPLORATION</span>
+              <h3>HNFAK Digital</h3>
+              <p>Web experiences, software concepts and digital solutions designed to turn practical ideas into usable products.</p>
+            </article>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow mono">04 / OUR APPROACH</span><h2>Built on <span class="gradient-text">principles.</span></h2></div>
+          <p>We value clear thinking, honest progress and the discipline to keep improving.</p>
+        </div>
+        <div class="principles reveal">
+          <div class="principle"><strong>Curiosity first</strong><p>Ask better questions. Explore unfamiliar ideas. Keep learning.</p></div>
+          <div class="principle"><strong>Build with purpose</strong><p>Give every experiment a reason to exist and a problem to explore.</p></div>
+          <div class="principle"><strong>Progress in public</strong><p>Show real work, communicate clearly and let results speak over claims.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="eyebrow mono">05 / CONNECT WITH HNFAK</span>
+          <h2>Let's build what<br><span class="gradient-text">comes next.</span></h2>
+          <p>Follow the development of HNFAK and discover new projects, experiments and releases as they take shape.</p>
+          <div class="contact-actions">
+            <a class="button button-primary" href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">FOLLOW HNFAK <span>↗</span></a>
+            <a class="button button-secondary" href="mailto: hnfak38@gmail.com">CONTACT BY EMAIL</a>
+          </div>
+          <p class="muted" style="font-size:10px;margin-top:16px">If the email address is not active, replace it with your official contact address before publishing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">H</span><span class="brand-name">HNFAK<span>.</span></span></a>
+      <div class="footer-copy">© <span id="year">2026</span> HNFAK. INDEPENDENTLY BUILT. ALWAYS EVOLVING.</div>
+      <div class="footer-links"><a href="#about">ABOUT</a><a href="#focus">TECHNOLOGY</a><a href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></div>
     </div>
-  </section>
+  </footer>
 
-  <section class="content-section" id="fields" aria-labelledby="fields-title">
-    <div class="wrap">
-      <div class="section-heading">
-        <div><div class="eyebrow">02 / Areas of focus</div><h2 id="fields-title">Different fields.<br>One identity.</h2></div>
-        <p class="section-copy">A growing creative ecosystem. These are the areas HNFAK is exploring and developing.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="card-number">01 — DIGITAL MEDIA</div>
-          <h3>Content &amp; Entertainment</h3>
-          <p>Short-form video, creative formats and digital entertainment for audiences everywhere.</p>
-        </article>
-        <article class="card">
-          <div class="card-number">02 — INTERACTIVE</div>
-          <h3>Games &amp; Experiences</h3>
-          <p>Game concepts and interactive experiences shaped by imagination and experimentation.</p>
-        </article>
-        <article class="card">
-          <div class="card-number">03 — TECHNOLOGY</div>
-          <h3>Software &amp; Innovation</h3>
-          <p>Exploring software, web experiences and practical technology ideas.</p>
-        </article>
-        <article class="card">
-          <div class="card-number">04 — CREATIVE PROJECTS</div>
-          <h3>Media &amp; Products</h3>
-          <p>Creative communication, brand projects and future physical product ideas.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-  <section class="content-section contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <div class="eyebrow">03 / Follow the journey</div>
-      <h2 id="contact-title">Stay connected.</h2>
-      <p class="section-copy" style="margin-top:20px">Follow HNFAK across its social channels as new projects and content take shape.</p>
-      <div class="social-links">
-        <a href="https://www.instagram.com/hnfak38/" target="_blank" rel="noopener noreferrer">INSTAGRAM · HNFAK38 ↗</a>
-        <a href="https://www.instagram.com/hnfak.world/" target="_blank" rel="noopener noreferrer">INSTAGRAM · HNFAK WORLD ↗</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap footer-row">
-    <span>© <span id="year">2026</span> HNFAK. ALL RIGHTS RESERVED.</span>
-    <span>INDEPENDENTLY BUILT. ALWAYS CREATING.</span>
-  </div>
-</footer>
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
 </body>
 </html>
